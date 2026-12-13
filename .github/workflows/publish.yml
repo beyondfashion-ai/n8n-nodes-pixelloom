@@ -24,3 +24,5 @@ jobs:
       - run: npm test
       - run: npx --yes @n8n/scan-community-package ./
       - run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
