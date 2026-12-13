@@ -1,0 +1,11 @@
+{
+  "node": "n8n-nodes-pixelloom.pixelloom",
+  "nodeVersion": "1.0",
+  "codexVersion": "1.0",
+  "categories": ["Marketing & Content", "Productivity"],
+  "resources": {
+    "primaryDocumentation": [
+      { "url": "https://pixelloom.dev/docs" }
+    ]
+  }
+}

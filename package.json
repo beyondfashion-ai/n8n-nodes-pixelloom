@@ -1,0 +1,49 @@
+{
+  "name": "n8n-nodes-pixelloom",
+  "version": "0.1.0",
+  "description": "n8n community node for the Pixelloom image-to-video API",
+  "license": "MIT",
+  "keywords": [
+    "n8n-community-node-package",
+    "pixelloom",
+    "video",
+    "image-to-video"
+  ],
+  "author": {
+    "name": "Pixelloom",
+    "email": "support@pixelloom.dev"
+  },
+  "homepage": "https://pixelloom.dev/docs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/beyondfashion-ai/n8n-nodes-pixelloom.git"
+  },
+  "engines": {
+    "node": ">=20.15"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-assets.mjs",
+    "lint": "n8n-node lint",
+    "test": "node --test"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "nodes": [
+      "dist/nodes/Pixelloom/Pixelloom.node.js"
+    ],
+    "credentials": [
+      "dist/credentials/PixelloomApi.credentials.js"
+    ]
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "^1.5.5",
+    "eslint": "^9.29.0",
+    "n8n-workflow": "^1.82.0"
+  }
+}
