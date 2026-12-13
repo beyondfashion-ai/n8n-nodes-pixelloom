@@ -1,5 +1,10 @@
-import type { Icon, ICredentialType, INodeProperties } from 'n8n-workflow';
-import { API_BASE } from '../nodes/Pixelloom/transport/client';
+import type {
+	IAuthenticateGeneric,
+	Icon,
+	ICredentialTestRequest,
+	ICredentialType,
+	INodeProperties,
+} from 'n8n-workflow';
 
 export class PixelloomApi implements ICredentialType {
 	name = 'pixelloomApi';
@@ -16,8 +21,8 @@ export class PixelloomApi implements ICredentialType {
 		},
 	];
 
-	authenticate = {
-		type: 'generic' as const,
+	authenticate: IAuthenticateGeneric = {
+		type: 'generic',
 		properties: {
 			headers: {
 				'X-Api-Key': '={{$credentials.apiKey}}',
@@ -25,11 +30,11 @@ export class PixelloomApi implements ICredentialType {
 		},
 	};
 
-	test = {
+	test: ICredentialTestRequest = {
 		request: {
-			baseURL: API_BASE,
+			baseURL: 'https://pixelloom.dev/v1',
 			url: '/account',
-			method: 'GET' as const,
+			method: 'GET',
 		},
 	};
 }
