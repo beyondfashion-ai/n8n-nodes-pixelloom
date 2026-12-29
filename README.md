@@ -2,6 +2,8 @@
 
 Pixelloom community node for managing image uploads and asynchronous image-to-video renders in n8n.
 
+> **Pixelloom is opening soon.** New video renders are temporarily paused, and the API returns `503 intake_paused` until intake reopens. Existing render credits stay available. Join the waitlist for early access and launch benefits: https://pixelloom.dev/waitlist?source=n8n
+
 ## Install
 
 In n8n, open **Settings > Community Nodes**, choose **Install**, and enter `n8n-nodes-pixelloom`. Follow the confirmation prompts and restart n8n if requested.
