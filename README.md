@@ -2,7 +2,7 @@
 
 Pixelloom community node for managing image uploads and asynchronous image-to-video renders in n8n.
 
-> **Pixelloom is opening soon.** New video renders are temporarily paused, and the API returns `503 intake_paused` until intake reopens. Existing render credits stay available. Join the waitlist for early access and launch benefits: https://pixelloom.dev/waitlist?source=n8n
+> **Limited preview open.** Direct API renders are open (1 active render, 3 per UTC day). Credit purchases are temporarily paused — join the waitlist and sign in with the same email for 30 free trial credits (3 renders): https://pixelloom.dev/waitlist?source=n8n
 
 ## Install
 
@@ -27,7 +27,7 @@ The node does not wait or poll internally. Connect **Render > Create** to an n8n
 
 ## Service limits and cost
 
-Each render costs **10 credits**. Credit purchases are **PayPal-only**. Uploads require a completed purchase. Pixelloom returns silent video of 124 frames at 24 fps (about 5.17 seconds), at 1344×768 landscape or 768×1344 portrait. Input images containing people are unsupported. Uploads accept PNG, JPEG, or WebP up to 20 MiB.
+Each render costs **10 credits**. Credit purchases are **PayPal-only**. Uploads require available render credits (at least 10) or a completed purchase. Pixelloom returns silent video of 124 frames at 24 fps (about 5.17 seconds), at 1344×768 landscape or 768×1344 portrait. This node cannot send the `likeness_consent` confirmation, so input images that show a photoreal person are rejected here. Use the direct API for those, and see the Acceptable Use Policy. Drawings, illustrations, objects and places work normally. Uploads accept PNG, JPEG, or WebP up to 20 MiB.
 
 See [Pixelloom documentation](https://pixelloom.dev/docs) for current service terms and API details.
 
