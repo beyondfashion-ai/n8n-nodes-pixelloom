@@ -13,27 +13,27 @@ export const operationFields: INodeProperties[] = [
   {
     displayName: 'Operation', name: 'operation', type: 'options', noDataExpression: true,
     displayOptions: { show: { resource: ['account'] } },
-    options: [{ name: 'Get', value: 'get', action: 'Get account' }], default: 'get',
+    options: [{ name: 'Get', value: 'get', action: 'Get account', description: 'Retrieve credits, active jobs, and limits' }], default: 'get',
   },
   {
     displayName: 'Operation', name: 'operation', type: 'options', noDataExpression: true,
     displayOptions: { show: { resource: ['pricing'] } },
-    options: [{ name: 'Get', value: 'get', action: 'Get pricing' }], default: 'get',
+    options: [{ name: 'Get', value: 'get', action: 'Get pricing', description: 'Retrieve current pricing' }], default: 'get',
   },
   {
     displayName: 'Operation', name: 'operation', type: 'options', noDataExpression: true,
     displayOptions: { show: { resource: ['upload'] } },
-    options: [{ name: 'Upload Image', value: 'create', action: 'Upload an image' }], default: 'create',
+    options: [{ name: 'Upload Image', value: 'create', action: 'Upload image', description: 'Upload an image for a later render' }], default: 'create',
   },
   {
     displayName: 'Operation', name: 'operation', type: 'options', noDataExpression: true,
     displayOptions: { show: { resource: ['render'] } },
     options: [
-      { name: 'Create', value: 'create', action: 'Create a render' },
-      { name: 'Delete', value: 'delete', action: 'Delete a completed render' },
-      { name: 'Download Video', value: 'downloadVideo', action: 'Download a video' },
-      { name: 'Get', value: 'get', action: 'Get render status' },
-      { name: 'Get Download URL', value: 'getDownloadUrl', action: 'Get a download URL' },
+      { name: 'Create', value: 'create', action: 'Create render', description: 'Create a new video render' },
+      { name: 'Delete', value: 'delete', action: 'Delete render', description: 'Delete a completed render permanently' },
+      { name: 'Download Video', value: 'downloadVideo', action: 'Download video', description: 'Download the video of a finished render' },
+      { name: 'Get', value: 'get', action: 'Get render', description: 'Retrieve the status of a render' },
+      { name: 'Get Download URL', value: 'getDownloadUrl', action: 'Get download URL', description: 'Retrieve a short-lived download URL of a render' },
     ], default: 'create',
   },
   {
@@ -47,6 +47,7 @@ export const operationFields: INodeProperties[] = [
   },
   {
     displayName: 'Prompt', name: 'prompt', type: 'string', typeOptions: { rows: 4 }, required: true,
+    placeholder: 'e.g. The paper boat drifts slowly toward the camera',
     displayOptions: { show: { resource: ['render'], operation: ['create'] } }, default: '',
     description: 'Motion description, up to 1,500 characters',
   },
@@ -93,7 +94,7 @@ export const operationFields: INodeProperties[] = [
     description: 'Reuse this key only when retrying the same request, together with the same upload IDs. Leave empty to generate a fresh key. Must be 22 to 128 characters from A-Z, a-z, 0-9, underscore, or hyphen.',
   },
   {
-    displayName: 'Render ID', name: 'renderId', type: 'string', required: true,
+    displayName: 'Render ID', name: 'renderId', type: 'string', required: true, placeholder: 'e.g. rnd_01ABCDEF',
     displayOptions: { show: { resource: ['render'], operation: ['get', 'getDownloadUrl', 'downloadVideo', 'delete'] } }, default: '',
   },
   {

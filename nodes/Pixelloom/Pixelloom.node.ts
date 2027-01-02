@@ -21,7 +21,7 @@ export class Pixelloom implements INodeType {
       {
         displayName: 'Render Cost', name: 'renderCostNotice', type: 'notice', default: '',
         displayOptions: { show: { resource: ['render'], operation: ['create'] } },
-        description: 'Each render costs 10 credits. Credit purchases are PayPal-only. Image uploads require a completed purchase.',
+        description: 'Each render costs 10 credits. Credit purchases are PayPal-only. Image uploads require at least 10 credits or a completed purchase.',
       },
       ...operationFields,
     ],

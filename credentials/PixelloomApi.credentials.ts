@@ -10,7 +10,7 @@ export class PixelloomApi implements ICredentialType {
 	name = 'pixelloomApi';
 	displayName = 'Pixelloom API';
 	icon: Icon = { light: 'file:pixelloom.light.svg', dark: 'file:pixelloom.dark.svg' };
-	documentationUrl = 'https://pixelloom.dev';
+	documentationUrl = 'https://pixelloom.dev/docs/integrations/n8n';
 	properties: INodeProperties[] = [
 		{
 			displayName: 'API Key',
@@ -18,6 +18,7 @@ export class PixelloomApi implements ICredentialType {
 			type: 'string',
 			typeOptions: { password: true },
 			default: '',
+			description: 'Create a key in the Pixelloom dashboard at https://pixelloom.dev/dashboard',
 		},
 	];
 

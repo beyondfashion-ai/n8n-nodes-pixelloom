@@ -10,7 +10,11 @@ In n8n, open **Settings > Community Nodes**, choose **Install**, and enter `n8n-
 
 ## Credentials
 
-Create a **Pixelloom API** credential and paste your API key. Keep the key private. The node uses it for Pixelloom API calls; presigned image uploads and video downloads are sent directly to their returned URLs without the API credential.
+1. Open https://pixelloom.dev/login and sign in with Google or GitHub.
+2. In the [dashboard](https://pixelloom.dev/dashboard), select **Create API key** and copy it. It is shown only once.
+3. In n8n, create a **Pixelloom API** credential and paste the key.
+
+ Keep the key private. The node uses it for Pixelloom API calls; presigned image uploads and video downloads are sent directly to their returned URLs without the API credential.
 
 ## Operations
 
@@ -24,6 +28,14 @@ Create a **Pixelloom API** credential and paste your API key. Keep the key priva
 - **Render > Delete Render** marks a completed render for deletion. It cannot cancel a running render.
 
 The node does not wait or poll internally. Connect **Render > Create** to an n8n **Wait** node, then **Render > Get**. Use an IF node to route `queued`, `payment_pending`, or `running` back through Wait; route `succeeded` to Download Video; and stop on `payment_failed`, `failed`, `rejected`, or `cancelled`. Wait the `poll_after_s` value returned by Create. The Get output adds `recommended_wait_s`, which is the `Retry-After` value when the API sent one and 15 seconds otherwise. This field is added by the node and is not an API field.
+
+## Example workflow
+
+Text to video: create a render, wait until it finishes, then download the MP4. Copy the JSON, paste it onto the n8n canvas, and select your credential in each Pixelloom node. Running it starts one render (10 credits).
+
+```json
+{"nodes":[{"id":"1","name":"Start","type":"n8n-nodes-base.manualTrigger","typeVersion":1,"position":[0,0],"parameters":{}},{"id":"2","name":"Create Render","type":"n8n-nodes-pixelloom.pixelloom","typeVersion":1,"position":[220,0],"parameters":{"resource":"render","operation":"create","mode":"t2v","prompt":"A paper boat drifts slowly down a quiet stream.","orientation":"landscape"}},{"id":"3","name":"Wait","type":"n8n-nodes-base.wait","typeVersion":1.1,"position":[440,0],"parameters":{"amount":15,"unit":"seconds"}},{"id":"4","name":"Get Render","type":"n8n-nodes-pixelloom.pixelloom","typeVersion":1,"position":[660,0],"parameters":{"resource":"render","operation":"get","renderId":"={{ $('Create Render').item.json.id }}"}},{"id":"5","name":"Finished?","type":"n8n-nodes-base.if","typeVersion":2.2,"position":[880,0],"parameters":{"conditions":{"options":{"caseSensitive":true,"typeValidation":"strict","version":2},"combinator":"and","conditions":[{"id":"a","leftValue":"={{ ['queued','running','payment_pending'].includes($json.status) }}","rightValue":"","operator":{"type":"boolean","operation":"false","singleValue":true}}]},"options":{}}},{"id":"6","name":"Succeeded?","type":"n8n-nodes-base.if","typeVersion":2.2,"position":[1100,0],"parameters":{"conditions":{"options":{"caseSensitive":true,"typeValidation":"strict","version":2},"combinator":"and","conditions":[{"id":"b","leftValue":"={{ $json.status }}","rightValue":"succeeded","operator":{"type":"string","operation":"equals"}}]},"options":{}}},{"id":"7","name":"Download Video","type":"n8n-nodes-pixelloom.pixelloom","typeVersion":1,"position":[1320,0],"parameters":{"resource":"render","operation":"downloadVideo","renderId":"={{ $json.id }}"}}],"connections":{"Start":{"main":[[{"node":"Create Render","type":"main","index":0}]]},"Create Render":{"main":[[{"node":"Wait","type":"main","index":0}]]},"Wait":{"main":[[{"node":"Get Render","type":"main","index":0}]]},"Get Render":{"main":[[{"node":"Finished?","type":"main","index":0}]]},"Finished?":{"main":[[{"node":"Succeeded?","type":"main","index":0}],[{"node":"Wait","type":"main","index":0}]]},"Succeeded?":{"main":[[{"node":"Download Video","type":"main","index":0}]]}}}
+```
 
 ## Service limits and cost
 

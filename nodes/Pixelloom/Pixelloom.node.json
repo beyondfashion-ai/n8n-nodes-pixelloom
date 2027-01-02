@@ -5,7 +5,7 @@
   "categories": ["Marketing & Content", "Productivity"],
   "resources": {
     "primaryDocumentation": [
-      { "url": "https://pixelloom.dev/docs" }
+      { "url": "https://pixelloom.dev/docs/integrations/n8n" }
     ]
   }
 }

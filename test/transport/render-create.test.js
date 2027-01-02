@@ -88,3 +88,10 @@ test('a timeout already wrapped by n8n as NodeApiError still gets the retry hint
 		return true;
 	});
 });
+
+test('delete returns the confirmation n8n expects', async () => {
+	const calls = [];
+	const result = await executeOperation(renderContext({ renderId: 'rnd_1' }, calls), 0, 'render', 'delete');
+	assert.deepEqual(result.json, { deleted: true });
+	assert.equal(calls[0].method, 'DELETE');
+});

@@ -49,7 +49,10 @@ export async function executeOperation(
     return asItem({ ...response.body, recommended_wait_s: parseRetryAfter(response.headers) ?? 15 });
   }
   if (operation === 'getDownloadUrl') return asItem((await pixelloomRequest(ctx, { method: 'GET', path: `/renders/${pathId}/download`, itemIndex })).body);
-  if (operation === 'delete') return asItem((await pixelloomRequest(ctx, { method: 'DELETE', path: `/renders/${pathId}`, itemIndex })).body);
+  if (operation === 'delete') {
+    await pixelloomRequest(ctx, { method: 'DELETE', path: `/renders/${pathId}`, itemIndex });
+    return asItem({ deleted: true });
+  }
   if (operation === 'downloadVideo') {
     const result = await pixelloomRequest<{ url: string; expires_in: number }>(ctx, { method: 'GET', path: `/renders/${pathId}/download`, itemIndex });
     const response = await ctx.helpers.httpRequest({ method: 'GET', url: result.body.url, encoding: 'arraybuffer', returnFullResponse: true });
